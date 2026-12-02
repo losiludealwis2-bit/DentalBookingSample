@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Dentist": {
+      "title": "Dentist",
+      "description": "Public clinic directory profile and working schedule configuration for a practicing dentist.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "photoUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "suite": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "dentistHandle": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9._\\-]+$" },
+        "slotDurationMins": { "type": "integer" },
+        "startHour": { "type": "integer" },
+        "endHour": { "type": "integer" },
+        "workingDays": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "specialty",
+        "bio",
+        "photoUrl",
+        "suite",
+        "dentistHandle",
+        "slotDurationMins",
+        "startHour",
+        "endHour",
+        "workingDays",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Real-time occupied or clinic-blocked appointment slot without patient PII.",
+      "type": "object",
+      "properties": {
+        "slotId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dentistId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["booked", "blocked"] },
+        "bookingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "bookedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotId", "dentistId", "date", "time", "status", "bookingId", "bookedByUid", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Patient dental appointment booking with service, schedule, status, and notification/calendar sync state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dentistId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dentistName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "durationMins": { "type": "integer" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "patientEmail": { "type": "string", "minLength": 5, "maxLength": 150, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "patientPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "calendarEventId": { "type": "string", "maxLength": 200 },
+        "calendarSynced": { "type": "boolean" },
+        "emailNotified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slotId",
+        "dentistId",
+        "dentistName",
+        "serviceId",
+        "serviceName",
+        "durationMins",
+        "date",
+        "time",
+        "patientUid",
+        "patientName",
+        "patientEmail",
+        "patientPhone",
+        "notes",
+        "status",
+        "calendarEventId",
+        "calendarSynced",
+        "emailNotified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Immutable dispatch log of Gmail email notifications and Google Calendar / ICS invitations sent for a booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientRole": { "type": "string", "enum": ["patient", "dentist", "both"] },
+        "recipientEmail": { "type": "string", "minLength": 5, "maxLength": 150 },
+        "channel": { "type": "string", "enum": ["gmail", "calendar", "ics"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "status": { "type": "string", "enum": ["sent", "queued", "failed"] },
+        "externalId": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "bookingId",
+        "patientUid",
+        "recipientRole",
+        "recipientEmail",
+        "channel",
+        "subject",
+        "status",
+        "externalId",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized clinic admin record for role verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 150 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/dentists/{dentistId}": {
+      "schema": { "$ref": "#/entities/Dentist" },
+      "description": "Practicing clinic dentists and schedule parameters (no patient PII)."
+    },
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Real-time occupied or blocked time slots for dentists (no patient PII)."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Patient dental appointment bookings (PII isolated to owner and clinic admins)."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Immutable email and calendar dispatch logs for bookings."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Clinic administrator accounts."
+    }
+  }
+}

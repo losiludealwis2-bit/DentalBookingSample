@@ -1,0 +1,8 @@
+{
+  "name": "Nordic Dental Care",
+  "description": "Real-time dental clinic appointment booking, practitioner availability, admin schedule management, and Google Calendar & Gmail notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
